@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Card } from '../ui/Card';
-
 import img1 from '../../assets/img1.webp';
 import img2 from '../../assets/img2.webp';
 import img3 from '../../assets/img3.webp';
@@ -46,17 +44,6 @@ export const About: React.FC = () => {
           <p className="section-desc body-md">
             Las conferencias de CATEC son realizadas cada año con el fin de aumentar el conocimiento a estudiantes de la Universidad Privada de Tacna, por el medio tecnológico los estudiantes de último año son convocados para realizar el evento donde se presentan expositores de todo el mundo para hablar de temas en tendencia sobre tecnología.
           </p>
-
-          <div className="stats-row">
-            <Card className="stat-card" glowOnHover={false}>
-              <h3 className="stat-number headline-lg text-cyan">500+</h3>
-              <p className="stat-label label-mono">Participantes</p>
-            </Card>
-            <Card className="stat-card" glowOnHover={false}>
-              <h3 className="stat-number headline-lg text-cyan">15+</h3>
-              <p className="stat-label label-mono">Workshops</p>
-            </Card>
-          </div>
         </div>
 
         <div className="about-right">
