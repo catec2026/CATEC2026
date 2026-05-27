@@ -57,25 +57,10 @@ export const Hero: React.FC = () => {
     <section id="home" className="hero-section section-padding">
       <div className="container hero-grid">
         <div className="hero-content">
-          <div className="trust-strip">
-            <span className="trust-label">Avalado por</span>
-            <div className="trust-logos">
-              <span className="trust-logo-slot">Colegio</span>
-              <span className="trust-logo-slot">Universidad</span>
-              <span className="trust-logo-slot">Escuela</span>
-              <span className="trust-logo-slot">Comunidad</span>
-            </div>
-          </div>
-
-          <div className="hero-badge-wrapper">
-            <Chip variant="cyan" className="hero-chip">
-              TACNA · CATEC 2026-I
-            </Chip>
-          </div>
-
           <div className="hero-pills">
-            <Chip variant="edition">2026 · I</Chip>
+            <Chip variant="cyan" className="hero-chip">TACNA · PERÚ</Chip>
             <Chip variant="dates">Del 6 al 13 de junio</Chip>
+            <Chip variant="edition">2026</Chip>
           </div>
 
           <h1 className="hero-title hero-title-flyer text-gradient-flyer">
