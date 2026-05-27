@@ -5,11 +5,20 @@ import { Chip } from '../ui/Chip';
 import uptFondo from '../../assets/uptfondo.png';
 
 export const Hero: React.FC = () => {
+  const EVENT_START_PERU_MS = new Date('2026-06-01T18:00:00-05:00').getTime();
   const line1 = 'Capacitación';
   const line2 = 'tecnológica';
   const [displayedLine1, setDisplayedLine1] = useState('');
   const [displayedLine2, setDisplayedLine2] = useState('');
   const [phase, setPhase] = useState<'line1' | 'pause' | 'line2' | 'done'>('line1');
+  const [countdown, setCountdown] = useState(() => {
+    const diff = Math.max(0, EVENT_START_PERU_MS - Date.now());
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    return { days, hours, minutes, seconds, started: diff === 0 };
+  });
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
@@ -36,6 +45,21 @@ export const Hero: React.FC = () => {
 
     return () => clearTimeout(timeout);
   }, [displayedLine1, displayedLine2, phase]);
+
+  useEffect(() => {
+    const updateCountdown = () => {
+      const diff = Math.max(0, EVENT_START_PERU_MS - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      setCountdown({ days, hours, minutes, seconds, started: diff === 0 });
+    };
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(interval);
+  }, [EVENT_START_PERU_MS]);
 
   const handleScrollTo = (id: string) => {
     const element = document.getElementById(id);
@@ -77,6 +101,53 @@ export const Hero: React.FC = () => {
             Dirigido a estudiantes de la UPT y público en general. Una semana de ponencias,
             talleres y experiencias guiadas en tecnología aplicada.
           </p>
+
+          <div className="hero-countdown" role="status" aria-live="polite">
+            {!countdown.started ? (
+              <>
+                <p className="hero-countdown-title label-mono">Inicio: lunes 01 junio · 18:00 (hora Perú)</p>
+                <div className="hero-countdown-inline">
+                  <span className="hero-countdown-segment">
+                    <strong>{String(countdown.days).padStart(2, '0')}</strong> días
+                  </span>
+                  <span className="hero-countdown-divider" aria-hidden="true">:</span>
+                  <span className="hero-countdown-segment">
+                    <strong>{String(countdown.hours).padStart(2, '0')}</strong> horas
+                  </span>
+                  <span className="hero-countdown-divider" aria-hidden="true">:</span>
+                  <span className="hero-countdown-segment">
+                    <strong>{String(countdown.minutes).padStart(2, '0')}</strong> minutos
+                  </span>
+                  <span className="hero-countdown-divider" aria-hidden="true">:</span>
+                  <span className="hero-countdown-segment">
+                    <strong>{String(countdown.seconds).padStart(2, '0')}</strong> segundos
+                  </span>
+                </div>
+                <div className="hero-audience-flags">
+                  <div className="hero-flag-badges">
+                    <span className="hero-flag-pill">
+                      <span className="hero-flag-dot hero-flag-pe" />
+                      Perú
+                    </span>
+                    <span className="hero-flag-pill">
+                      <span className="hero-flag-dot hero-flag-co" />
+                      Colombia
+                    </span>
+                    <span className="hero-flag-pill">
+                      <span className="hero-flag-dot hero-flag-ar" />
+                      Argentina
+                    </span>
+                    <span className="hero-flag-pill">
+                      <span className="hero-flag-dot hero-flag-cl" />
+                      Chile
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <p className="hero-countdown-live headline-md">CATEC 2026 ya comenzo.</p>
+            )}
+          </div>
 
           <div className="hero-actions">
             <Button

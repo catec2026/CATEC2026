@@ -617,16 +617,116 @@ h6 {
   font-family: var(--font-headline);
   font-size: clamp(2rem, 4vw + 0.5rem, 3.25rem);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.08;
+  padding-top: 4px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   max-width: 14ch;
 }
 
 .hero-description {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
   max-width: 540px;
   text-align: justify;
+}
+
+.hero-countdown {
+  max-width: 540px;
+  margin-bottom: var(--spacing-lg);
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(126, 240, 255, 0.25);
+}
+
+.hero-countdown-title {
+  margin-bottom: 6px;
+  color: var(--color-on-surface-variant);
+  font-size: 0.92rem;
+  letter-spacing: 0.09em;
+}
+
+.hero-countdown-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-countdown-segment {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-on-surface);
+}
+
+.hero-countdown-segment strong {
+  color: var(--color-primary);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.hero-countdown-divider {
+  color: rgba(126, 240, 255, 0.8);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  transform: translateY(-1px);
+}
+
+.hero-audience-flags {
+  margin-top: 10px;
+}
+
+.hero-flag-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-flag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(11, 6, 24, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-surface);
+}
+
+.hero-flag-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.8);
+}
+
+.hero-flag-pe {
+  background: linear-gradient(90deg, #d91023 0 33%, #ffffff 33% 66%, #d91023 66% 100%);
+}
+
+.hero-flag-co {
+  background: linear-gradient(180deg, #fcd116 0 50%, #003893 50% 75%, #ce1126 75% 100%);
+}
+
+.hero-flag-ar {
+  background: linear-gradient(180deg, #74acdf 0 33%, #ffffff 33% 66%, #74acdf 66% 100%);
+}
+
+.hero-flag-cl {
+  background:
+    radial-gradient(circle at 26% 24%, #ffffff 0 10%, transparent 11%),
+    radial-gradient(circle at 22% 24%, #0039a6 0 34%, transparent 35%),
+    linear-gradient(180deg, #ffffff 0 50%, #d52b1e 50% 100%);
+}
+
+.hero-countdown-live {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  margin: 0;
 }
 
 .hero-actions {
@@ -1402,6 +1502,11 @@ h6 {
   }
 
   .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-countdown {
     margin-left: auto;
     margin-right: auto;
   }
