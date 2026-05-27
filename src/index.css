@@ -1516,13 +1516,39 @@ h6 {
   background-color: var(--color-background);
 }
 
-.bg-tech-video-stack {
+.bg-tech-video-stage {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
+}
+
+.bg-tech-video-poster {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.58;
+  filter: saturate(1.15) contrast(1.05);
+  transition: opacity 0.8s ease;
+}
+
+.bg-tech-video-stage.is-ready .bg-tech-video-poster {
+  opacity: 0;
+}
+
+.bg-tech-video-stack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
   --video-a-opacity: 1;
   --video-b-opacity: 0;
+}
+
+.bg-tech-video-stage.is-ready .bg-tech-video-stack {
+  opacity: 1;
 }
 
 .bg-tech-video {
@@ -1578,11 +1604,11 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-tech-video--a {
+  .bg-tech-video-stage.is-ready .bg-tech-video-poster {
     opacity: 0.45;
   }
 
-  .bg-tech-video--b {
+  .bg-tech-video-stage.is-ready .bg-tech-video-stack {
     opacity: 0;
   }
 }

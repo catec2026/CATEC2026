@@ -1,12 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import tecnologiaVideo from '../../assets/tecnologia.mp4';
+import tecnologiaPoster from '../../assets/tecnologia-poster.webp';
 
 const CROSSFADE_DURATION = 1.1;
 
-const setupBackgroundVideo = (video: HTMLVideoElement) => {
+const prepareBackgroundVideo = (video: HTMLVideoElement) => {
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
+};
+
+const loadBackgroundVideo = (video: HTMLVideoElement) => {
+  if (video.src) return;
   video.preload = 'auto';
   video.src = tecnologiaVideo;
 };
@@ -16,6 +21,28 @@ export const BackgroundTech: React.FC = () => {
   const videoStackRef = useRef<HTMLDivElement>(null);
   const videoARef = useRef<HTMLVideoElement>(null);
   const videoBRef = useRef<HTMLVideoElement>(null);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+
+  useEffect(() => {
+    const preloadVideo = document.createElement('link');
+    preloadVideo.rel = 'preload';
+    preloadVideo.as = 'video';
+    preloadVideo.href = tecnologiaVideo;
+    preloadVideo.type = 'video/mp4';
+
+    const preloadPoster = document.createElement('link');
+    preloadPoster.rel = 'preload';
+    preloadPoster.as = 'image';
+    preloadPoster.href = tecnologiaPoster;
+
+    document.head.appendChild(preloadVideo);
+    document.head.appendChild(preloadPoster);
+
+    return () => {
+      preloadVideo.remove();
+      preloadPoster.remove();
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -206,8 +233,9 @@ export const BackgroundTech: React.FC = () => {
     const stack = videoStackRef.current;
     if (!videoA || !videoB || !stack) return;
 
-    setupBackgroundVideo(videoA);
-    setupBackgroundVideo(videoB);
+    prepareBackgroundVideo(videoA);
+    prepareBackgroundVideo(videoB);
+    loadBackgroundVideo(videoA);
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -277,6 +305,7 @@ export const BackgroundTech: React.FC = () => {
       if (isCrossfading || duration <= CROSSFADE_DURATION) return;
 
       const { incoming } = getVideos();
+      loadBackgroundVideo(incoming);
       isCrossfading = true;
       incoming.currentTime = 0;
       void incoming.play().catch(() => {});
@@ -299,12 +328,24 @@ export const BackgroundTech: React.FC = () => {
 
     const syncPlayback = () => {
       resetLoopState();
+      setIsVideoReady(false);
 
       if (prefersReducedMotion.matches) {
+        setIsVideoReady(true);
         return;
       }
 
       void videoA.play().catch(() => {});
+    };
+
+    const onVideoAReady = () => {
+      videoA.removeEventListener('canplay', onVideoAReady);
+      loadBackgroundVideo(videoB);
+      setIsVideoReady(true);
+
+      if (!prefersReducedMotion.matches) {
+        void videoA.play().catch(() => {});
+      }
     };
 
     const onMetadata = () => {
@@ -313,6 +354,13 @@ export const BackgroundTech: React.FC = () => {
     };
 
     syncPlayback();
+
+    if (videoA.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+      onVideoAReady();
+    } else {
+      videoA.addEventListener('canplay', onVideoAReady);
+    }
+
     videoA.addEventListener('loadedmetadata', onMetadata);
     videoA.addEventListener('timeupdate', onTimeUpdate);
     videoB.addEventListener('timeupdate', onTimeUpdate);
@@ -320,6 +368,7 @@ export const BackgroundTech: React.FC = () => {
 
     return () => {
       if (fadeRafId) cancelAnimationFrame(fadeRafId);
+      videoA.removeEventListener('canplay', onVideoAReady);
       videoA.removeEventListener('loadedmetadata', onMetadata);
       videoA.removeEventListener('timeupdate', onTimeUpdate);
       videoB.removeEventListener('timeupdate', onTimeUpdate);
@@ -329,19 +378,24 @@ export const BackgroundTech: React.FC = () => {
 
   return (
     <div className="bg-tech-wrapper">
-      <div
-        ref={videoStackRef}
-        className="bg-tech-video-stack"
-        style={
-          {
-            '--video-a-opacity': 1,
-            '--video-b-opacity': 0,
-          } as React.CSSProperties
-        }
-        aria-hidden="true"
-      >
-        <video ref={videoARef} className="bg-tech-video bg-tech-video--a" autoPlay muted playsInline />
-        <video ref={videoBRef} className="bg-tech-video bg-tech-video--b" muted playsInline />
+      <div className={`bg-tech-video-stage${isVideoReady ? ' is-ready' : ''}`} aria-hidden="true">
+        <div
+          className="bg-tech-video-poster"
+          style={{ backgroundImage: `url(${tecnologiaPoster})` }}
+        />
+        <div
+          ref={videoStackRef}
+          className="bg-tech-video-stack"
+          style={
+            {
+              '--video-a-opacity': 1,
+              '--video-b-opacity': 0,
+            } as React.CSSProperties
+          }
+        >
+          <video ref={videoARef} className="bg-tech-video bg-tech-video--a" muted playsInline />
+          <video ref={videoBRef} className="bg-tech-video bg-tech-video--b" muted playsInline />
+        </div>
       </div>
       <div className="bg-tech-video-overlay" aria-hidden="true" />
       <div className="bg-glow-orb orb-1"></div>
