@@ -642,6 +642,23 @@ h6 {
   color: var(--color-on-surface-variant);
   font-size: 0.92rem;
   letter-spacing: 0.09em;
+  line-height: 1.25;
+}
+
+.hero-countdown-title-part {
+  display: inline;
+}
+
+.hero-countdown-title-part--time {
+  margin-left: 6px;
+}
+
+@media (max-width: 768px) {
+  .hero-countdown-title-part--time {
+    display: block;
+    margin-left: 0;
+    margin-top: 4px;
+  }
 }
 
 .hero-countdown-inline {

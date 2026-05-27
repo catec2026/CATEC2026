@@ -105,7 +105,14 @@ export const Hero: React.FC = () => {
           <div className="hero-countdown" role="status" aria-live="polite">
             {!countdown.started ? (
               <>
-                <p className="hero-countdown-title label-mono">Inicio: lunes 01 junio · 18:00 (hora Perú)</p>
+                <p className="hero-countdown-title label-mono">
+                  <span className="hero-countdown-title-part hero-countdown-title-part--start">
+                    Inicio: lunes 01 junio ·
+                  </span>
+                  <span className="hero-countdown-title-part hero-countdown-title-part--time">
+                    18:00 (hora Perú)
+                  </span>
+                </p>
                 <div className="hero-countdown-inline">
                   <span className="hero-countdown-segment">
                     <strong>{String(countdown.days).padStart(2, '0')}</strong> días
