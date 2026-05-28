@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { CountryFlag } from '../ui/CountryFlag';
 import uptFondo from '../../assets/uptfondo.png';
 
 export const Hero: React.FC = () => {
@@ -133,19 +134,19 @@ export const Hero: React.FC = () => {
                 <div className="hero-audience-flags">
                   <div className="hero-flag-badges">
                     <span className="hero-flag-pill">
-                      <span className="hero-flag-dot hero-flag-pe" />
+                      <CountryFlag code="pe" label="Perú" size={20} />
                       Perú
                     </span>
                     <span className="hero-flag-pill">
-                      <span className="hero-flag-dot hero-flag-co" />
+                      <CountryFlag code="co" label="Colombia" size={20} />
                       Colombia
                     </span>
                     <span className="hero-flag-pill">
-                      <span className="hero-flag-dot hero-flag-ar" />
+                      <CountryFlag code="ar" label="Argentina" size={20} />
                       Argentina
                     </span>
                     <span className="hero-flag-pill">
-                      <span className="hero-flag-dot hero-flag-cl" />
+                      <CountryFlag code="cl" label="Chile" size={20} />
                       Chile
                     </span>
                   </div>

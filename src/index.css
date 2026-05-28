@@ -714,30 +714,12 @@ h6 {
   color: var(--color-on-surface);
 }
 
-.hero-flag-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.8);
-}
-
-.hero-flag-pe {
-  background: linear-gradient(90deg, #d91023 0 33%, #ffffff 33% 66%, #d91023 66% 100%);
-}
-
-.hero-flag-co {
-  background: linear-gradient(180deg, #fcd116 0 50%, #003893 50% 75%, #ce1126 75% 100%);
-}
-
-.hero-flag-ar {
-  background: linear-gradient(180deg, #74acdf 0 33%, #ffffff 33% 66%, #74acdf 66% 100%);
-}
-
-.hero-flag-cl {
-  background:
-    radial-gradient(circle at 26% 24%, #ffffff 0 10%, transparent 11%),
-    radial-gradient(circle at 22% 24%, #0039a6 0 34%, transparent 35%),
-    linear-gradient(180deg, #ffffff 0 50%, #d52b1e 50% 100%);
+.country-flag {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.65);
 }
 
 .hero-countdown-live {
@@ -1182,6 +1164,96 @@ h6 {
   box-shadow: var(--glow-primary);
 }
 
+.schedule-talk--live {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+}
+
+.schedule-live-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #dc2626;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.45);
+  animation: scheduleLivePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes scheduleLivePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.schedule-stream {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.schedule-stream-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--rounded-default);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(126, 240, 255, 0.3);
+  background: rgba(11, 6, 24, 0.6);
+  color: var(--color-on-surface-variant);
+  cursor: not-allowed;
+}
+
+.schedule-stream-btn:disabled {
+  opacity: 0.85;
+}
+
+.schedule-stream-btn--live {
+  cursor: pointer;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #f87171;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-stream-btn--live:hover {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  color: #ffffff;
+  border-color: #fecaca;
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.6);
+}
+
+.schedule-stream-hint {
+  margin: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-live-badge {
+    animation: none;
+  }
+}
+
 .schedule-talk-thumb {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -1253,6 +1325,10 @@ h6 {
 }
 
 .schedule-talk-speaker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.5;
@@ -1260,8 +1336,26 @@ h6 {
 }
 
 .schedule-talk-speaker-label {
+  flex-shrink: 0;
   color: var(--color-on-surface);
   font-weight: 500;
+}
+
+.schedule-talk-speaker-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.schedule-talk-speaker-name {
+  line-height: 1.5;
+}
+
+.schedule-talk-speaker-line .schedule-talk-speaker-flag {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0;
 }
 
 /* 6. Registration Section */
