@@ -1071,7 +1071,47 @@ h6 {
 }
 
 .schedule-register-btn {
-  margin-top: 4px;
+  margin-top: 6px;
+  height: 46px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: var(--rounded-md);
+  box-shadow: var(--glow-primary-strong);
+  position: relative;
+  isolation: isolate;
+}
+
+.schedule-register-btn::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(126, 240, 255, 0.22) 0%, transparent 60%);
+  filter: blur(10px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: scheduleCtaPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes scheduleCtaPulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-register-btn::after {
+    animation: none;
+  }
 }
 
 .schedule-agenda {
@@ -1133,7 +1173,7 @@ h6 {
   padding: 16px;
   border-radius: var(--rounded-lg);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(18, 10, 40, 0.55);
+  background: var(--color-surface-dim);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
