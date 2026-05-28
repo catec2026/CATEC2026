@@ -84,7 +84,7 @@ export const Hero: React.FC = () => {
         <div className="hero-content">
           <div className="hero-pills">
             <Chip variant="cyan" className="hero-chip">TACNA · PERÚ</Chip>
-            <Chip variant="dates">Del 6 al 13 de junio</Chip>
+            <Chip variant="dates">Del 01 al 05 de junio</Chip>
             <Chip variant="edition">2026</Chip>
           </div>
 
