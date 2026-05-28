@@ -160,7 +160,7 @@ export const Hero: React.FC = () => {
             <Button
               variant="primary"
               icon={<ArrowRight size={18} />}
-              onClick={() => handleScrollTo('register')}
+              onClick={() => handleScrollTo('schedule')}
             >
               Asegura tu Cupo
             </Button>

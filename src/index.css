@@ -1059,85 +1059,169 @@ h6 {
   margin: 4px 0 0;
 }
 
-/* 5. Schedule Section (Timeline) */
-.timeline-container {
-  position: relative;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 40px 0;
+/* 5. Schedule Section */
+.schedule-header {
+  max-width: 640px;
 }
 
-.timeline-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 120px;
-  width: 2px;
-  background: linear-gradient(to bottom, rgba(126, 240, 255, 0.1) 0%, var(--color-primary) 35%, var(--color-secondary) 70%, rgba(167, 139, 250, 0.12) 100%);
-}
-
-.timeline-item {
-  display: grid;
-  grid-template-columns: 100px 42px 1fr;
-  gap: 0;
-  margin-bottom: 32px;
-  cursor: pointer;
-  align-items: center;
-}
-
-.timeline-time {
-  text-align: right;
-  padding-right: 16px;
-  font-size: 0.85rem;
-}
-
-.timeline-node-wrapper {
-  display: flex;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-
-.timeline-node {
-  width: 12px;
-  height: 12px;
-  border-radius: var(--rounded-full);
-  background-color: var(--color-background);
-  border: 2px solid var(--color-primary);
-  transition: all 0.3s ease;
-}
-
-.timeline-item.active .timeline-node {
-  border-color: var(--color-secondary);
-  background-color: var(--color-secondary);
-  box-shadow: var(--glow-secondary);
-}
-
-.timeline-card {
-  padding: 24px;
-  text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.timeline-item.active .timeline-card {
-  border-color: rgba(167, 139, 250, 0.35);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), var(--glow-secondary);
-  background: rgba(18, 10, 40, 0.75);
-}
-
-.event-title {
-  font-size: 1.25rem;
-  margin-bottom: 8px;
-}
-
-.event-desc {
-  font-size: 0.95rem;
+.schedule-intro {
+  margin: 0 auto 16px;
   color: var(--color-on-surface-variant);
-  margin-bottom: 16px;
+  line-height: 1.6;
 }
 
-.event-meta {
+.schedule-register-btn {
+  margin-top: 4px;
+}
+
+.schedule-agenda {
+  max-width: 900px;
+  margin: 0 auto;
   display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.schedule-day {
+  border-top: 1px solid rgba(126, 240, 255, 0.2);
+  padding-top: 28px;
+}
+
+.schedule-day:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.schedule-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.schedule-day-weekday {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.schedule-day-date {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.schedule-talks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule-talk {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  padding: 16px;
+  border-radius: var(--rounded-lg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 10, 40, 0.55);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.schedule-talk:hover {
+  border-color: rgba(126, 240, 255, 0.28);
+  box-shadow: var(--glow-primary);
+}
+
+.schedule-talk-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rounded-md);
+  overflow: hidden;
+  background: rgba(11, 6, 24, 0.9);
+  border: 1px dashed rgba(126, 240, 255, 0.25);
+}
+
+.schedule-talk-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.schedule-talk-thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  color: var(--color-on-surface-variant);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background:
+    linear-gradient(135deg, rgba(126, 240, 255, 0.06), rgba(109, 40, 217, 0.1)),
+    rgba(11, 6, 24, 0.85);
+}
+
+.schedule-talk-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.schedule-talk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.schedule-talk-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.schedule-talk-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-primary);
+}
+
+.schedule-talk-title {
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  color: #ffffff;
+}
+
+.schedule-talk-speaker {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant);
+}
+
+.schedule-talk-speaker-label {
+  color: var(--color-on-surface);
+  font-weight: 500;
 }
 
 /* 6. Registration Section */
@@ -1162,9 +1246,64 @@ h6 {
   text-align: center;
 }
 
+.registration-header {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .registration-subtitle {
-  margin-bottom: 32px;
+  margin-bottom: 0;
   text-align: center;
+  color: var(--color-on-surface-variant);
+  line-height: 1.6;
+}
+
+.registration-benefits {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.registration-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--color-on-surface);
+}
+
+.registration-benefits svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+  margin-top: 2px;
+}
+
+.registration-actions {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.registration-cta-btn {
+  justify-content: center;
+}
+
+.registration-note {
+  margin: 12px 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+a.btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .form-fields-wrapper {
@@ -1611,28 +1750,13 @@ h6 {
     gap: 20px;
   }
 
-  .timeline-line {
-    left: 20px;
-  }
-
-  .timeline-item {
+  .schedule-talk {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 
-  .timeline-time {
-    text-align: left;
-    padding-left: 48px;
-  }
-
-  .timeline-node-wrapper {
-    position: absolute;
-    left: 15px;
-    top: 5px;
-  }
-
-  .timeline-card {
-    margin-left: 48px;
+  .schedule-talk-thumb {
+    max-height: 180px;
+    aspect-ratio: 16 / 9;
   }
 
   .sponsors-grid {
