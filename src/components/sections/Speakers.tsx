@@ -9,6 +9,14 @@ interface Speaker {
   linkedin?: string;
 }
 
+const LinkedInIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
 export const Speakers: React.FC = () => {
   const speakersList: Speaker[] = [
     {
@@ -65,48 +73,44 @@ export const Speakers: React.FC = () => {
   return (
     <section id="speakers" className="speakers-section section-padding">
       <div className="container">
-        <div className="section-header-center">
-          <span className="section-tag label-mono text-purple">// LIDERAZGO TÉCNICO</span>
-          <h2 className="section-title headline-lg">Ponentes de Élite</h2>
+        <div className="section-header-center speakers-header">
+          <span className="section-tag label-mono text-purple">// EXPERTOS INVITADOS</span>
+          <h2 className="section-title headline-lg">Ponentes</h2>
+          <p className="speakers-intro body-md">
+            Profesionales de tecnología, innovación y seguridad que compartirán experiencia con la comunidad UPT.
+          </p>
         </div>
 
         <div className="speakers-grid">
-          {speakersList.map((speaker, index) => (
-            <Card key={index} className="speaker-card" glowOnHover={true}>
+          {speakersList.map((speaker) => (
+            <Card key={speaker.name} className="speaker-card" glowOnHover={true}>
               <div className="speaker-image-wrapper">
-                <img 
-                  src={`${import.meta.env.BASE_URL}${speaker.image.replace(/^\//, '')}`} 
-                  alt={speaker.name} 
-                  className="speaker-image" 
+                <img
+                  src={`${import.meta.env.BASE_URL}${speaker.image.replace(/^\//, '')}`}
+                  alt={speaker.name}
+                  className="speaker-image"
+                  loading="lazy"
                   onError={(e) => {
-                    // Fallback to a placeholder in case of load issues
-                    (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-${index === 0 ? '1573496359142-b8d87734a5a2' : index === 1 ? '1507003211169-0a1dd7228f2d' : index === 2 ? '1500648767791-00dcc994a43e' : '1534528741775-53994a69daeb'}?w=400&h=400&fit=crop&q=80`;
+                    (e.target as HTMLImageElement).style.opacity = '0.4';
                   }}
                 />
-                <div className="speaker-image-overlay"></div>
+                <div className="speaker-image-overlay" aria-hidden="true" />
+                {speaker.linkedin && (
+                  <a
+                    href={speaker.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="speaker-linkedin"
+                    aria-label={`LinkedIn de ${speaker.name}`}
+                  >
+                    <LinkedInIcon />
+                  </a>
+                )}
               </div>
               <div className="speaker-info">
-                <h3 className="speaker-name label-mono text-cyan">{speaker.name}</h3>
-                <p className="speaker-role body-md">
-                  {speaker.role} <span className="speaker-company text-muted">@ {speaker.company}</span>
-                </p>
-                {speaker.linkedin && (
-                  <div style={{ display: 'flex', justifyContent: 'center', marginTop: '15px' }}>
-                    <a
-                      href={speaker.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="speaker-social-btn"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                      </svg>
-                      <span>LinkedIn</span>
-                    </a>
-                  </div>
-                )}
+                <h3 className="speaker-name">{speaker.name}</h3>
+                <p className="speaker-role">{speaker.role}</p>
+                <p className="speaker-company">{speaker.company}</p>
               </div>
             </Card>
           ))}
