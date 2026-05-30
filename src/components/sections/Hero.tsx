@@ -99,8 +99,7 @@ export const Hero: React.FC = () => {
           </h1>
 
           <p className="hero-description body-lg">
-            Dirigido a estudiantes de la UPT y público en general. Una semana de ponencias,
-            talleres y experiencias guiadas en tecnología aplicada.
+            Dirigido a estudiantes universitarios, profesionales y público interesado en innovación y tecnología aplicada. Una semana de conferencias, talleres y experiencias orientadas al aprendizaje y la transformación digital.
           </p>
 
           <div className="hero-countdown" role="status" aria-live="polite">
@@ -161,9 +160,9 @@ export const Hero: React.FC = () => {
             <Button
               variant="primary"
               icon={<ArrowRight size={18} />}
-              onClick={() => handleScrollTo('schedule')}
+              href="https://docs.google.com/forms/d/e/1FAIpQLSduGx1jeJ6kbg_Rl4-IX4nY3f5H5lq7zYWO57wua7Io3_TiYw/viewform"
             >
-              Asegura tu Cupo
+              Inscribete
             </Button>
             <Button
               variant="secondary"
