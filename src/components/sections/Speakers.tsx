@@ -68,6 +68,13 @@ export const Speakers: React.FC = () => {
       image: '/speakers/ponente7.png',
       linkedin: 'https://www.linkedin.com/in/eduardo-francisco-lozano-zapata-b00a7196/',
     },
+    {
+      name: 'Eduardo Nicolás Campazzo',
+      role: 'Innovation Coordinator',
+      company: 'Ministerio de Trabajo — La Rioja, Argentina',
+      image: '/speakers/ponente8.png',
+      linkedin: 'https://www.linkedin.com/in/campazzo/',
+    },
   ];
 
   return (

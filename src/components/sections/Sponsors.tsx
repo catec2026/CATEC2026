@@ -10,6 +10,11 @@ import p6 from '../../assets/patrocinadores6.png';
 import p7 from '../../assets/patrocinadores7.png';
 import p8 from '../../assets/patrocinadores8.png';
 import p9 from '../../assets/patrocinadores9.png';
+import p10 from '../../assets/patrocinadores10.png';
+import p11 from '../../assets/patrocinadores11.png';
+import p12 from '../../assets/patrocinadores12.png';
+import p13 from '../../assets/patrocinadores13.png';
+import p14 from '../../assets/patrocinadores14.png';
 
 interface Partner {
   image: string;
@@ -26,6 +31,11 @@ const partners: Partner[] = [
   { image: p7, name: 'Papa Express' },
   { image: p8, name: 'Librera - T' },
   { image: p9, name: 'La Pronta pizza' },
+  { image: p10, name: 'Radio Taxi Paul' },
+  { image: p11, name: 'Surgas' },
+  { image: p12, name: 'Valladares & Choquecahua' },
+  { image: p13, name: 'Terracor Inmobiliaria' },
+  { image: p14, name: 'Fachi Home' },
 ];
 
 
@@ -51,6 +61,11 @@ const PartnerLogo: React.FC<PartnerLogoProps> = ({ partner, className = '' }) =>
 
 
 export const Sponsors: React.FC = () => {
+  const COLS = 5;
+  const remainder = partners.length % COLS;
+  const fullRowPartners = remainder === 0 ? partners : partners.slice(0, partners.length - remainder);
+  const lastRowPartners = remainder === 0 ? [] : partners.slice(-remainder);
+
   return (
     <section id="sponsors" className="support-section section-padding border-top" aria-labelledby="support-title">
       <div className="support-ambient" aria-hidden="true" />
@@ -96,7 +111,8 @@ export const Sponsors: React.FC = () => {
           </aside>
 
           <div className="support-garden" role="list" aria-label="Organizaciones que apoyan el CATEC">
-            {partners.map((partner, index) => (
+            {/* Filas completas en el grid */}
+            {fullRowPartners.map((partner, index) => (
               <div
                 key={partner.name}
                 role="listitem"
@@ -106,6 +122,23 @@ export const Sponsors: React.FC = () => {
                 <PartnerLogo partner={partner} />
               </div>
             ))}
+
+            {/* Última fila incompleta — centrada mediante flex */}
+            {lastRowPartners.length > 0 && (
+              <div className="support-garden-last-row">
+                {lastRowPartners.map((partner, index) => (
+                  <div
+                    key={partner.name}
+                    role="listitem"
+                    className="support-garden-cell"
+                    style={{ '--garden-i': fullRowPartners.length + index } as React.CSSProperties}
+                  >
+                    <PartnerLogo partner={partner} />
+                  </div>
+                ))}
+              </div>
+            )}
+
             <span className="support-garden-hub label-mono" aria-hidden="true">
               CATEC
             </span>

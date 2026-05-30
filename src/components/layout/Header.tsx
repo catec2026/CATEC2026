@@ -13,7 +13,7 @@ export const Header: React.FC = () => {
       setIsScrolled(window.scrollY > 20);
 
       // Scrollspy logic
-      const sections = ['home', 'about', 'speakers', 'schedule'];
+      const sections = ['home', 'about', 'speakers', 'schedule', 'sponsors'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -61,6 +61,12 @@ export const Header: React.FC = () => {
 
         <nav className="desktop-nav">
           <span
+            className={`nav-link ${activeSection === 'home' ? 'active' : ''}`}
+            onClick={() => scrollToSection('home')}
+          >
+            Inicio
+          </span>
+          <span
             className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}
             onClick={() => scrollToSection('about')}
           >
@@ -77,6 +83,12 @@ export const Header: React.FC = () => {
             onClick={() => scrollToSection('schedule')}
           >
             Calendario
+          </span>
+          <span
+            className={`nav-link ${activeSection === 'sponsors' ? 'active' : ''}`}
+            onClick={() => scrollToSection('sponsors')}
+          >
+            Patrocinadores
           </span>
         </nav>
 
@@ -96,6 +108,12 @@ export const Header: React.FC = () => {
         <div className="mobile-nav-menu glass-container">
           <nav className="mobile-nav-links">
             <span
+              className={`mobile-nav-link ${activeSection === 'home' ? 'active' : ''}`}
+              onClick={() => scrollToSection('home')}
+            >
+              Inicio
+            </span>
+            <span
               className={`mobile-nav-link ${activeSection === 'about' ? 'active' : ''}`}
               onClick={() => scrollToSection('about')}
             >
@@ -112,6 +130,12 @@ export const Header: React.FC = () => {
               onClick={() => scrollToSection('schedule')}
             >
               Calendario
+            </span>
+            <span
+              className={`mobile-nav-link ${activeSection === 'sponsors' ? 'active' : ''}`}
+              onClick={() => scrollToSection('sponsors')}
+            >
+              Patrocinadores
             </span>
           </nav>
         </div>

@@ -1150,7 +1150,7 @@ h6 {
 
 .schedule-talk {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: 260px 1fr;
   gap: 18px;
   padding: 16px;
   border-radius: var(--rounded-lg);
@@ -1260,7 +1260,6 @@ h6 {
   border-radius: var(--rounded-md);
   overflow: hidden;
   background: rgba(11, 6, 24, 0.9);
-  border: 1px dashed rgba(126, 240, 255, 0.25);
 }
 
 .schedule-talk-image {
@@ -1725,13 +1724,14 @@ a.btn {
 
 /* Jardín: logos sueltos, forma nativa del PNG */
 .support-garden {
+  --col-gap: clamp(20px, 2.5vw, 32px);
+  --row-gap: clamp(24px, 3vw, 40px);
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 200px));
   justify-content: center;
   align-items: center;
-  align-content: center;
-  gap: clamp(24px, 3vw, 40px) clamp(20px, 2.5vw, 32px);
+  gap: var(--row-gap) var(--col-gap);
   min-height: 380px;
   padding: 24px 12px;
 }
@@ -1752,8 +1752,32 @@ a.btn {
 .support-garden-cell {
   position: relative;
   z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
   animation: support-garden-in 0.5s ease backwards;
   animation-delay: calc(var(--garden-i, 0) * 0.05s);
+}
+
+.support-garden-ghost {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Última fila incompleta — abarca todo el ancho del grid y centra con flex */
+.support-garden-last-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: var(--col-gap);
+}
+
+/* Celdas de la última fila: mismo ancho que una columna del grid (140–200px) */
+.support-garden-last-row .support-garden-cell {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 140px;
+  max-width: 200px;
 }
 
 @keyframes support-garden-in {
@@ -1786,8 +1810,8 @@ a.btn {
   display: block;
   width: auto;
   height: auto;
-  max-height: 124px;
-  max-width: min(190px, 36vw);
+  max-height: 148px;
+  max-width: min(220px, 36vw);
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
@@ -2012,8 +2036,8 @@ a.btn {
   }
 
   .schedule-talk-thumb {
-    max-height: 180px;
-    aspect-ratio: 16 / 9;
+    max-height: 240px;
+    aspect-ratio: 4 / 3;
   }
 
   .support-body {
@@ -2027,6 +2051,7 @@ a.btn {
   }
 
   .support-garden {
+    grid-template-columns: repeat(3, minmax(100px, 160px));
     min-height: auto;
     padding: 8px 0 4px;
   }
@@ -2040,8 +2065,8 @@ a.btn {
   }
 
   .support-logo-img {
-    max-height: 104px;
-    max-width: min(168px, 42vw);
+    max-height: 120px;
+    max-width: min(180px, 42vw);
   }
 
   .support-hub-glow {
